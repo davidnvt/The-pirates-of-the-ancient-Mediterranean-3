@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The pirates of the ancient Mediterranean | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.85rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.7rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.65; color: #1f2f3c; margin-bottom: 1.2rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.75rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 12px 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 10px 10px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-left: 6px; }
+        
+        /* QUIZ STYLES */
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 22px; padding: 1rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .instruction { background: #f0f6fa; padding: 12px 16px; border-radius: 16px; font-size: 0.75rem; color: #2c4e6e; margin-bottom: 20px; line-height: 1.45; border-left: 3px solid #c97e00; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; background: white; border-radius: 16px; overflow: hidden; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 10px 6px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; width: 38%; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: #c97e00; margin: 0; }
+        .multi-group { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; }
+        .multi-option { display: flex; align-items: flex-start; gap: 12px; background: #f9fbfe; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e9f0; font-size: 0.78rem; line-height: 1.4; }
+        .multi-option input { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: #c97e00; flex-shrink: 0; }
+        .multi-option label { font-weight: 500; color: #1e2f3c; cursor: pointer; }
+        .selection-counter { font-size: 0.65rem; color: #c97e00; margin-top: 8px; text-align: right; font-weight: 500; }
+        .summary-blank { display: inline-block; width: 110px; padding: 4px 8px; font-size: 0.8rem; font-family: 'Inter', monospace; border: 1px solid #cbdde9; border-radius: 24px; background: #fffef7; text-align: center; font-weight: 500; transition: 0.1s; }
+        .summary-blank:focus { outline: none; border-color: #c97e00; box-shadow: 0 0 0 2px rgba(201,126,0,0.2); }
+        .summary-blank:disabled { background: #f2f4f8; color: #6c7e8f; }
+        .summary-text { font-size: 0.8rem; line-height: 1.65; background: #fefaf0; padding: 16px 18px; border-radius: 20px; margin-bottom: 12px; color: #1e2f3c; }
+        .summary-heading { font-weight: 800; font-size: 1rem; text-align: center; margin-bottom: 14px; color: #0b3b4f; letter-spacing: -0.2px; }
+        .btn-submit { background: #c97e00; color: white; border: none; padding: 12px 20px; border-radius: 60px; font-weight: 600; font-size: 0.85rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 16px; }
+        .btn-submit:hover { background: #a56600; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #e0c294; cursor: not-allowed; }
+        .explanation-box { background: #fef8e7; border-radius: 16px; padding: 12px 16px; font-size: 0.7rem; margin-top: 12px; border-left: 4px solid #f4b942; display: none; line-height: 1.45; color: #3a5a78; }
+        .explanation-box.show { display: block; }
+        .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #1e2f3c; color: #ffecb3; padding: 8px 16px; border-radius: 40px; font-size: 0.7rem; z-index: 2000; animation: fadeOut 2s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 8px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 8px 15px; margin-bottom: 18px; text-align: center; font-size: 0.8rem; font-weight: 500; display: inline-block; width: 100%; }
+        .quiz-header-brand a { color: #1f3e48; text-decoration: none; font-weight: 700; }
+        .quiz-header-brand a:hover { text-decoration: underline; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-skull-crossbones"></i> The pirates of the ancient Mediterranean</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE -->
+        <p><strong>A.</strong> When one mentions pirates, an image <span class="v b2" data-word="springs" data-level="b2">springs</span> to most people’s minds of a <span class="v b2" data-word="crew" data-level="b2">crew</span> of <span class="v b2" data-word="misfits" data-level="b2">misfits</span>, <span class="v b2" data-word="daredevils" data-level="b2">daredevils</span> and adventurers in <span class="v b2" data-word="command" data-level="b2">command</span> of a tall sailing ship in the Caribbean Sea. Yet from the first to the third <span class="v b2" data-word="millennium" data-level="b2">millennium</span> BCE, thousands of years before these <span class="v b2" data-word="swashbucklers" data-level="b2">swashbucklers</span> began spreading fear across the Caribbean, pirates <span class="v b2" data-word="prowled" data-level="b2">prowled</span> the Mediterranean, <span class="v b2" data-word="raiding" data-level="b2">raiding</span> merchant ships and <span class="v b2" data-word="threatening" data-level="b2">threatening</span> vital trade routes. However, despite all efforts and the <span class="v b2" data-word="might" data-level="b2">might</span> of various ancient <span class="v b2" data-word="states" data-level="b2">states</span>, <span class="v b2" data-word="piracy" data-level="b2">piracy</span> could not be stopped. The situation remained unchanged for thousands of years. Only when the pirates directly <span class="v b2" data-word="threatened" data-level="b2">threatened</span> the interests of ancient Rome did the Roman Republic organise a <span class="v b2" data-word="massive" data-level="b2">massive</span> <span class="v b2" data-word="fleet" data-level="b2">fleet</span> to <span class="v b2" data-word="eliminate" data-level="b2">eliminate</span> <span class="v b2" data-word="piracy" data-level="b2">piracy</span>. Under the command of the Roman <span class="v b2" data-word="general" data-level="b2">general</span> Pompey, Rome <span class="v b2" data-word="eradicated" data-level="b2">eradicated</span> piracy, <span class="v b2" data-word="transforming" data-level="b2">transforming</span> the Mediterranean into ‘Mare Nostrum’ (Our Sea).</p>
+        <p><strong>B.</strong> Although piracy in the Mediterranean is first recorded in ancient Egypt during the <span class="v b2" data-word="reign" data-level="b2">reign</span> of Pharaoh Amenhotep III (c 1390–1353 BCE), it is <span class="v b2" data-word="reasonable" data-level="b2">reasonable</span> to <span class="v b2" data-word="assume" data-level="b2">assume</span> it <span class="v b2" data-word="predated" data-level="b2">predated</span> this powerful <span class="v b2" data-word="civilisation" data-level="b2">civilisation</span>. This is partly due to the great importance the Mediterranean held at this time, and partly due to its geography. While the Mediterranean region is <span class="v b2" data-word="predominantly" data-level="b2">predominantly</span> <span class="v b2" data-word="fertile" data-level="b2">fertile</span>, some parts are <span class="v b2" data-word="rugged" data-level="b2">rugged</span> and hilly, even <span class="v b2" data-word="mountainous" data-level="b2">mountainous</span>. In ancient times, the <span class="v b2" data-word="inhabitants" data-level="b2">inhabitants</span> of these areas <span class="v b2" data-word="relied" data-level="b2">relied</span> heavily on <span class="v b2" data-word="marine" data-level="b2">marine</span> resources, including fish and salt. Most had their own boats, <span class="v b2" data-word="possessed" data-level="b2">possessed</span> good <span class="v b2" data-word="seafaring" data-level="b2">seafaring</span> skills, and <span class="v c1" data-word="unsurpassed" data-level="c1">unsurpassed</span> knowledge of the local coastline and sailing routes. Thus, it is not surprising that during <span class="v b2" data-word="hardships" data-level="b2">hardships</span>, these men turned to piracy. Geography itself further <span class="v b2" data-word="benefited" data-level="b2">benefited</span> the pirates, with the <span class="v b2" data-word="numerous" data-level="b2">numerous</span> <span class="v b2" data-word="coves" data-level="b2">coves</span> along the coast providing places for them to hide their boats and <span class="v b2" data-word="strike" data-level="b2">strike</span> <span class="v b2" data-word="undetected" data-level="b2">undetected</span>. Before the invention of ocean-going <span class="v b2" data-word="caravels" data-level="b2">caravels</span> in the 15th century, ships could not easily cross long distances over open water. Thus, in the ancient world most were <span class="v b2" data-word="restricted" data-level="b2">restricted</span> to a few well-known <span class="v b2" data-word="navigable" data-level="b2">navigable</span> routes that followed the coastline. Caught in a trap, a slow merchant ship <span class="v b2" data-word="laden" data-level="b2">laden</span> with goods had no other option but to <span class="v b2" data-word="surrender" data-level="b2">surrender</span>. In addition, knowledge of the local area helped the pirates to avoid <span class="v b2" data-word="retaliation" data-level="b2">retaliation</span> once a state fleet arrived.</p>
+        <p><strong>C.</strong> One should also add that it was not unknown in the first and second millennia BCE for governments to <span class="v b2" data-word="resort to" data-level="b2">resort to</span> pirates’ services, especially during wartime, <span class="v b2" data-word="employing" data-level="b2">employing</span> their skills and numbers against their <span class="v b2" data-word="opponents" data-level="b2">opponents</span>. A pirate fleet would serve in the first wave of attack, preparing the way for the <span class="v b2" data-word="navy" data-level="b2">navy</span>. Some of the regions were known for providing safe harbours to pirates, who, in return, <span class="v b2" data-word="boosted" data-level="b2">boosted</span> the local economy.</p>
+        <p><strong>D.</strong> The first known record of a named group of Mediterranean pirates, made during the rule of ancient Egyptian Pharaoh Akhenaten (c 1353–1336 BCE), was in the Amarna Letters. These were extracts of diplomatic <span class="v b2" data-word="correspondence" data-level="b2">correspondence</span> between the pharaoh and his allies, and covered many <span class="v b2" data-word="pressing" data-level="b2">pressing</span> issues, including piracy. It seems the pharaoh was <span class="v b2" data-word="troubled" data-level="b2">troubled</span> by two distinct pirate groups, the Lukka and the Sherden. Despite the Egyptian fleet’s best efforts, the pirates continued to cause <span class="v b2" data-word="substantial" data-level="b2">substantial</span> <span class="v b2" data-word="disruption" data-level="b2">disruption</span> to regional commerce. In the letters, the king of Alashiya (modern Cyprus) rejected Akhenaten’s <span class="v b2" data-word="claims" data-level="b2">claims</span> of a connection with the Lukka (based in modern-day Turkey). The king assured Akhenaten he was prepared to <span class="v b2" data-word="punish" data-level="b2">punish</span> any of his subjects involved in piracy.</p>
+        <p><strong>E.</strong> The ancient Greek world’s experience of piracy was different from that of Egyptian rulers. While Egypt’s power was land-based, the ancient Greeks <span class="v b2" data-word="relied" data-level="b2">relied</span> on the Mediterranean in almost all aspects of life, from trade to warfare. Interestingly, in his works the Iliad and the Odyssey, the ancient Greek writer Homer not only <span class="v c1" data-word="condones" data-level="c1">condones</span>, but <span class="v b2" data-word="praises" data-level="b2">praises</span> the lifestyle and actions of pirates. The opinion remained unchanged in the following centuries. The ancient Greek historian Thucydides, for instance, <span class="v b2" data-word="glorified" data-level="b2">glorified</span> pirates’ <span class="v b2" data-word="daring" data-level="b2">daring</span> attacks on ships or even cities. For Greeks, piracy was a part of everyday life. Even high-ranking members of the state were not beyond engaging in such activities. According to the Greek orator Demosthenes, in 355 BCE, Athenian <span class="v b2" data-word="ambassadors" data-level="b2">ambassadors</span> made a <span class="v b2" data-word="detour" data-level="b2">detour</span> from their official travel to <span class="v b2" data-word="capture" data-level="b2">capture</span> a ship sailing from Egypt, taking the wealth found onboard for themselves. The Greeks’ <span class="v c1" data-word="liberal" data-level="c1">liberal</span> approach towards piracy does not mean they always <span class="v b2" data-word="tolerated" data-level="b2">tolerated</span> it, but attempts to <span class="v b2" data-word="curtail" data-level="b2">curtail</span> piracy were <span class="v b2" data-word="hampered" data-level="b2">hampered</span> by the large number of pirates operating in the Mediterranean.</p>
+        <p><strong>F.</strong> The rising power of ancient Rome required the Roman Republic to deal with piracy in the Mediterranean. While piracy was a serious issue for the Republic, Rome <span class="v b2" data-word="profited" data-level="b2">profited</span> greatly from its <span class="v b2" data-word="existence" data-level="b2">existence</span>. Pirate raids provided a steady source of slaves, <span class="v b2" data-word="essential" data-level="b2">essential</span> for Rome’s agriculture and mining industries. But this arrangement could work only while the pirates left Roman interests alone. Pirate attacks on <span class="v b2" data-word="grain" data-level="b2">grain</span> ships, which were essential to Roman citizens, led to angry voices in the Senate, demanding <span class="v b2" data-word="punishment" data-level="b2">punishment</span> of the <span class="v b2" data-word="culprits" data-level="b2">culprits</span>. Rome, however, did nothing, further encouraging piracy. By the 1st century BCE, <span class="v c1" data-word="emboldened" data-level="c1">emboldened</span> pirates kidnapped <span class="v b2" data-word="prominent" data-level="b2">prominent</span> Roman <span class="v b2" data-word="dignitaries" data-level="b2">dignitaries</span>, asking for a large <span class="v b2" data-word="ransom" data-level="b2">ransom</span> to be paid. Their most famous <span class="v b2" data-word="hostage" data-level="b2">hostage</span> was none other than Julius Caesar, captured in 75 BCE.</p>
+        <p><strong>G.</strong> By now, Rome was well aware that pirates had <span class="v b2" data-word="outlived" data-level="b2">outlived</span> their usefulness. The time had come for <span class="v c1" data-word="concerted" data-level="c1">concerted</span> action. In 67 BCE, a new law <span class="v b2" data-word="granted" data-level="b2">granted</span> Pompey vast funds to <span class="v b2" data-word="combat" data-level="b2">combat</span> the Mediterranean <span class="v b2" data-word="menace" data-level="b2">menace</span>. Taking personal <span class="v b2" data-word="command" data-level="b2">command</span>, Pompey, as supreme <span class="v b2" data-word="commander" data-level="b2">commander</span>, divided the entire Mediterranean into 13 districts, <span class="v b2" data-word="assigning" data-level="b2">assigning</span> a fleet and <span class="v b2" data-word="commander" data-level="b2">commander</span> to each. After cleansing one district of pirates, the fleet would join another in the next district, while Roman <span class="v b2" data-word="troops" data-level="b2">troops</span> secured the land. The process continued until the entire Mediterranean was free of pirates. Although thousands of pirates died at the hands of Pompey’s forces, as a long-term solution to the problem, many more were offered land in <span class="v b2" data-word="fertile" data-level="b2">fertile</span> areas located far from the sea. Instead of a <span class="v b2" data-word="maritime" data-level="b2">maritime</span> <span class="v b2" data-word="menace" data-level="b2">menace</span>, Rome got productive farmers that further <span class="v b2" data-word="boosted" data-level="b2">boosted</span> its economy.</p>
+
+        <!-- VOCABULARY TABLE (fixed: no Chinese characters) -->
+        <table class="vocab-table">
+            <thead>
+                <tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>Nguyễn Văn Thắng - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.3rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> IELTS Reading: Questions 14–26</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== VOCABULARY DATABASE ==========
+    const vocabulary = [
+        { w: "springs", lvl: "b2", en: "comes suddenly into the mind", vn: "Nảy ra", syn: "emerges, appears", ipa: "/sprɪŋz/" },
+        { w: "crew", lvl: "b2", en: "group of people working together", vn: "Đội, nhóm", syn: "team, staff", ipa: "/kruː/" },
+        { w: "misfits", lvl: "b2", en: "people not fitting in", vn: "Người không hòa nhập", syn: "odd ones, outsiders", ipa: "/ˈmɪs.fɪts/" },
+        { w: "daredevils", lvl: "b2", en: "recklessly daring people", vn: "Người liều lĩnh", syn: "adventurers, risk-takers", ipa: "/ˈdeə.dev.əlz/" },
+        { w: "command", lvl: "b2", en: "authority, control", vn: "Chỉ huy", syn: "control, authority", ipa: "/kəˈmɑːnd/" },
+        { w: "millennium", lvl: "b2", en: "period of 1000 years", vn: "Thiên niên kỷ", syn: "thousand years", ipa: "/mɪˈlen.i.əm/" },
+        { w: "swashbucklers", lvl: "b2", en: "daring adventurers", vn: "Kẻ phiêu lưu", syn: "buccaneers, adventurers", ipa: "/ˈswɒʃˌbʌk.ləz/" },
+        { w: "prowled", lvl: "b2", en: "moved stealthily around", vn: "Rình rập", syn: "roamed, stalked", ipa: "/praʊld/" },
+        { w: "raiding", lvl: "b2", en: "attacking suddenly to steal", vn: "Đột kích", syn: "attacking, plundering", ipa: "/ˈreɪ.dɪŋ/" },
+        { w: "threatening", lvl: "b2", en: "indicating danger", vn: "Đe dọa", syn: "menacing, intimidating", ipa: "/ˈθret.ən.ɪŋ/" },
+        { w: "might", lvl: "b2", en: "great power or strength", vn: "Sức mạnh", syn: "power, strength", ipa: "/maɪt/" },
+        { w: "states", lvl: "b2", en: "organized political communities", vn: "Quốc gia", syn: "nations, countries", ipa: "/steɪts/" },
+        { w: "piracy", lvl: "b2", en: "robbery at sea", vn: "Cướp biển", syn: "buccaneering, marauding", ipa: "/ˈpaɪ.rə.si/" },
+        { w: "threatened", lvl: "b2", en: "posed a danger to", vn: "Đe dọa", syn: "endangered, menaced", ipa: "/ˈθret.ənd/" },
+        { w: "massive", lvl: "b2", en: "very large", vn: "Khổng lồ", syn: "huge, enormous", ipa: "/ˈmæs.ɪv/" },
+        { w: "fleet", lvl: "b2", en: "group of ships", vn: "Hạm đội", syn: "navy, armada", ipa: "/fliːt/" },
+        { w: "eliminate", lvl: "b2", en: "completely remove", vn: "Loại bỏ", syn: "eradicate, abolish", ipa: "/ɪˈlɪm.ɪ.neɪt/" },
+        { w: "general", lvl: "b2", en: "high-ranking military officer", vn: "Tướng", syn: "commander, chief", ipa: "/ˈdʒen.ər.əl/" },
+        { w: "eradicated", lvl: "b2", en: "destroyed completely", vn: "Xóa bỏ", syn: "eliminated, wiped out", ipa: "/ɪˈræd.ɪ.keɪ.tɪd/" },
+        { w: "transforming", lvl: "b2", en: "changing completely", vn: "Biến đổi", syn: "converting, altering", ipa: "/trænsˈfɔː.mɪŋ/" },
+        { w: "reign", lvl: "b2", en: "period of rule", vn: "Triều đại", syn: "rule, sovereignty", ipa: "/reɪn/" },
+        { w: "reasonable", lvl: "b2", en: "logical, sensible", vn: "Hợp lý", syn: "sensible, rational", ipa: "/ˈriː.zən.ə.bəl/" },
+        { w: "assume", lvl: "b2", en: "suppose to be true", vn: "Giả định", syn: "presume, suppose", ipa: "/əˈsjuːm/" },
+        { w: "predated", lvl: "b2", en: "existed before", vn: "Có trước", syn: "antedated, preceded", ipa: "/priːˈdeɪ.tɪd/" },
+        { w: "civilisation", lvl: "b2", en: "advanced human society", vn: "Nền văn minh", syn: "culture, society", ipa: "/ˌsɪv.əl.aɪˈzeɪ.ʃən/" },
+        { w: "predominantly", lvl: "b2", en: "mainly, mostly", vn: "Chủ yếu", syn: "chiefly, primarily", ipa: "/prɪˈdɒm.ɪ.nənt.li/" },
+        { w: "fertile", lvl: "b2", en: "rich in nutrients, productive", vn: "Màu mỡ", syn: "rich, fruitful", ipa: "/ˈfɜː.taɪl/" },
+        { w: "rugged", lvl: "b2", en: "rough, uneven", vn: "Gồ ghề", syn: "uneven, rocky", ipa: "/ˈrʌɡ.ɪd/" },
+        { w: "mountainous", lvl: "b2", en: "having many mountains", vn: "Nhiều núi", syn: "hilly, craggy", ipa: "/ˈmaʊn.tɪ.nəs/" },
+        { w: "inhabitants", lvl: "b2", en: "people living in a place", vn: "Cư dân", syn: "residents, dwellers", ipa: "/ɪnˈhæb.ɪ.tənts/" },
+        { w: "relied", lvl: "b2", en: "depended on", vn: "Phụ thuộc", syn: "depended, counted", ipa: "/rɪˈlaɪd/" },
+        { w: "marine", lvl: "b2", en: "relating to the sea", vn: "Biển", syn: "maritime, oceanic", ipa: "/məˈriːn/" },
+        { w: "possessed", lvl: "b2", en: "had, owned", vn: "Sở hữu", syn: "owned, held", ipa: "/pəˈzest/" },
+        { w: "seafaring", lvl: "b2", en: "travelling by sea", vn: "Hàng hải", syn: "maritime, nautical", ipa: "/ˈsiː.feə.rɪŋ/" },
+        { w: "unsurpassed", lvl: "c1", en: "better than any other", vn: "Vô song", syn: "unmatched, unequalled", ipa: "/ˌʌn.səˈpɑːst/" },
+        { w: "hardships", lvl: "b2", en: "severe suffering", vn: "Khó khăn", syn: "difficulties, adversities", ipa: "/ˈhɑːd.ʃɪps/" },
+        { w: "benefited", lvl: "b2", en: "gained advantage", vn: "Được lợi", syn: "profited, helped", ipa: "/ˈben.ɪ.fɪ.tɪd/" },
+        { w: "numerous", lvl: "b2", en: "many", vn: "Nhiều", syn: "countless, abundant", ipa: "/ˈnjuː.mə.rəs/" },
+        { w: "coves", lvl: "b2", en: "small sheltered bays", vn: "Vũng nhỏ", syn: "bays, inlets", ipa: "/kəʊvz/" },
+        { w: "strike", lvl: "b2", en: "attack suddenly", vn: "Tấn công", syn: "hit, assault", ipa: "/straɪk/" },
+        { w: "undetected", lvl: "b2", en: "not discovered", vn: "Không bị phát hiện", syn: "unnoticed, hidden", ipa: "/ˌʌn.dɪˈtek.tɪd/" },
+        { w: "caravels", lvl: "b2", en: "small fast ships", vn: "Tàu caravel", syn: "sailing vessels", ipa: "/ˈkær.ə.velz/" },
+        { w: "restricted", lvl: "b2", en: "limited", vn: "Hạn chế", syn: "confined, constrained", ipa: "/rɪˈstrɪk.tɪd/" },
+        { w: "navigable", lvl: "b2", en: "suitable for ships to travel", vn: "Có thể đi lại được", syn: "passable, traversable", ipa: "/ˈnæv.ɪ.ɡə.bəl/" },
+        { w: "laden", lvl: "b2", en: "heavily loaded", vn: "Chất đầy", syn: "loaded, burdened", ipa: "/ˈleɪ.dən/" },
+        { w: "surrender", lvl: "b2", en: "give up, yield", vn: "Đầu hàng", syn: "submit, capitulate", ipa: "/səˈren.dər/" },
+        { w: "retaliation", lvl: "b2", en: "revenge, counter-attack", vn: "Trả đũa", syn: "reprisal, revenge", ipa: "/rɪˌtæl.iˈeɪ.ʃən/" },
+        { w: "resort to", lvl: "b2", en: "use as a last option", vn: "Dùng đến", syn: "turn to, employ", ipa: "phrase" },
+        { w: "employing", lvl: "b2", en: "using", vn: "Sử dụng", syn: "utilizing, engaging", ipa: "/ɪmˈplɔɪ.ɪŋ/" },
+        { w: "opponents", lvl: "b2", en: "adversaries, rivals", vn: "Đối thủ", syn: "rivals, enemies", ipa: "/əˈpəʊ.nənts/" },
+        { w: "navy", lvl: "b2", en: "military force at sea", vn: "Hải quân", syn: "naval force, fleet", ipa: "/ˈneɪ.vi/" },
+        { w: "boosted", lvl: "b2", en: "increased, improved", vn: "Tăng cường", syn: "raised, enhanced", ipa: "/buːstɪd/" },
+        { w: "correspondence", lvl: "b2", en: "written communication", vn: "Thư từ", syn: "letters, messages", ipa: "/ˌkɒr.ɪˈspɒn.dəns/" },
+        { w: "pressing", lvl: "b2", en: "urgent", vn: "Cấp bách", syn: "urgent, critical", ipa: "/ˈpres.ɪŋ/" },
+        { w: "troubled", lvl: "b2", en: "worried, disturbed", vn: "Lo lắng", syn: "bothered, concerned", ipa: "/ˈtrʌb.əld/" },
+        { w: "substantial", lvl: "b2", en: "considerable amount", vn: "Đáng kể", syn: "significant, considerable", ipa: "/səbˈstæn.ʃəl/" },
+        { w: "disruption", lvl: "b2", en: "disturbance, interruption", vn: "Gián đoạn", syn: "disturbance, upset", ipa: "/dɪsˈrʌp.ʃən/" },
+        { w: "claims", lvl: "b2", en: "assertions, statements", vn: "Lời tuyên bố", syn: "assertions, allegations", ipa: "/kleɪmz/" },
+        { w: "punish", lvl: "b2", en: "inflict penalty", vn: "Trừng phạt", syn: "penalize, discipline", ipa: "/ˈpʌn.ɪʃ/" },
+        { w: "condones", lvl: "c1", en: "accepts or allows behavior", vn: "Tha thứ, chấp nhận", syn: "tolerates, overlooks", ipa: "/kənˈdəʊnz/" },
+        { w: "praises", lvl: "b2", en: "expresses approval", vn: "Ca ngợi", syn: "commends, applauds", ipa: "/preɪzɪz/" },
+        { w: "glorified", lvl: "b2", en: "praised highly", vn: "Tán dương", syn: "celebrated, exalted", ipa: "/ˈɡlɔː.rɪ.faɪd/" },
+        { w: "daring", lvl: "b2", en: "bold, adventurous", vn: "Liều lĩnh", syn: "bold, audacious", ipa: "/ˈdeə.rɪŋ/" },
+        { w: "ambassadors", lvl: "b2", en: "diplomatic representatives", vn: "Đại sứ", syn: "envoys, diplomats", ipa: "/æmˈbæs.ə.dəz/" },
+        { w: "detour", lvl: "b2", en: "diverted route", vn: "Đường vòng", syn: "diversion, bypass", ipa: "/ˈdiː.tʊər/" },
+        { w: "capture", lvl: "b2", en: "take by force", vn: "Bắt giữ", syn: "seize, arrest", ipa: "/ˈkæp.tʃər/" },
+        { w: "liberal", lvl: "c1", en: "open-minded, tolerant", vn: "Tự do, khoan dung", syn: "tolerant, permissive", ipa: "/ˈlɪb.ər.əl/" },
+        { w: "tolerated", lvl: "b2", en: "allowed without interference", vn: "Chịu đựng, tha thứ", syn: "endured, accepted", ipa: "/ˈtɒl.ər.eɪ.tɪd/" },
+        { w: "curtail", lvl: "b2", en: "reduce or limit", vn: "Cắt giảm", syn: "restrict, reduce", ipa: "/kɜːˈteɪl/" },
+        { w: "hampered", lvl: "b2", en: "hindered, obstructed", vn: "Cản trở", syn: "impeded, obstructed", ipa: "/ˈhæm.pəd/" },
+        { w: "profited", lvl: "b2", en: "gained advantage", vn: "Hưởng lợi", syn: "benefited, gained", ipa: "/ˈprɒf.ɪ.tɪd/" },
+        { w: "existence", lvl: "b2", en: "state of being", vn: "Sự tồn tại", syn: "being, presence", ipa: "/ɪɡˈzɪs.təns/" },
+        { w: "essential", lvl: "b2", en: "absolutely necessary", vn: "Cần thiết", syn: "vital, crucial", ipa: "/ɪˈsen.ʃəl/" },
+        { w: "grain", lvl: "b2", en: "cereal crops", vn: "Ngũ cốc", syn: "cereal, corn", ipa: "/ɡreɪn/" },
+        { w: "punishment", lvl: "b2", en: "penalty", vn: "Hình phạt", syn: "penalty, discipline", ipa: "/ˈpʌn.ɪʃ.mənt/" },
+        { w: "culprits", lvl: "b2", en: "guilty persons", vn: "Thủ phạm", syn: "offenders, wrongdoers", ipa: "/ˈkʌl.prɪts/" },
+        { w: "emboldened", lvl: "c1", en: "made bolder", vn: "Làm táo bạo", syn: "encouraged, heartened", ipa: "/ɪmˈbəʊl.dənd/" },
+        { w: "prominent", lvl: "b2", en: "important, well-known", vn: "Nổi bật", syn: "eminent, distinguished", ipa: "/ˈprɒm.ɪ.nənt/" },
+        { w: "dignitaries", lvl: "b2", en: "important officials", vn: "Chức sắc", syn: "officials, notables", ipa: "/ˈdɪɡ.nɪ.tər.iz/" },
+        { w: "ransom", lvl: "b2", en: "money demanded for release", vn: "Tiền chuộc", syn: "payment, bounty", ipa: "/ˈræn.səm/" },
+        { w: "hostage", lvl: "b2", en: "person held as security", vn: "Con tin", syn: "captive, prisoner", ipa: "/ˈhɒs.tɪdʒ/" },
+        { w: "outlived", lvl: "b2", en: "survived longer than", vn: "Sống lâu hơn", syn: "survived, outlasted", ipa: "/ˌaʊtˈlɪvd/" },
+        { w: "concerted", lvl: "c1", en: "jointly arranged, coordinated", vn: "Phối hợp", syn: "coordinated, collective", ipa: "/kənˈsɜː.tɪd/" },
+        { w: "granted", lvl: "b2", en: "given or allowed formally", vn: "Ban cho, cấp", syn: "awarded, provided", ipa: "/ˈɡrɑːn.tɪd/" },
+        { w: "commander", lvl: "b2", en: "person in charge of military unit", vn: "Chỉ huy", syn: "leader, chief", ipa: "/kəˈmɑːn.dər/" },
+        { w: "troops", lvl: "b2", en: "soldiers", vn: "Quân đội", syn: "soldiers, forces", ipa: "/truːps/" },
+        { w: "maritime", lvl: "b2", en: "connected with the sea", vn: "Hàng hải", syn: "nautical, naval", ipa: "/ˈmær.ɪ.taɪm/" },
+        { w: "menace", lvl: "b2", en: "dangerous threat", vn: "Mối đe dọa", syn: "threat, hazard", ipa: "/ˈmen.əs/" },
+        { w: "combat", lvl: "b2", en: "fight against", vn: "Chiến đấu", syn: "oppose, fight", ipa: "/ˈkɒm.bæt/" },
+        { w: "assigning", lvl: "b2", en: "allocating, designating", vn: "Phân công", syn: "allocating, appointing", ipa: "/əˈsaɪ.nɪŋ/" }
+    ];
+
+    // Build vocabulary table without any Chinese characters
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td>
+            <td><i>${item.ipa}</i></td>
+            <td><b>${item.vn}</b></td>
+            <td>${item.syn}</td>
+        `;
+        tbodyElem.appendChild(row);
+    });
+
+    // Tooltip logic
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b>
+                    <i>${entry.ipa}</i><br>
+                    🇬🇧 ${entry.en}<br>
+                    🇻🇳 ${entry.vn}<br>
+                    <div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Meaning: (not found)`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ========== QUIZ LOGIC (from q.html) ==========
+    const CORRECT = {
+        q14: "D", q15: "G", q16: "C", q17: "A", q18: "G", q19: "B",
+        mc20_21: ["B", "D"],
+        mc22_23: ["C", "E"],
+        summary24: "grain",
+        summary25: "punishment",
+        summary26: "ransom"
+    };
+
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "", q19: "",
+        mc20_21: [],
+        mc22_23: [],
+        summary24: "",
+        summary25: "",
+        summary26: ""
+    };
+    let submitted = false;
+
+    function showMessage(text) {
+        let msgDiv = document.createElement('div');
+        msgDiv.className = 'toast-msg';
+        msgDiv.innerText = text;
+        document.body.appendChild(msgDiv);
+        setTimeout(() => msgDiv.remove(), 2000);
+    }
+
+    function setupCheckboxLimit(groupId, maxSelections, userArrayName) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        const checkboxes = group.querySelectorAll('input[type="checkbox"]');
+        const updateCounter = () => {
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            let counterSpan = group.parentNode.querySelector('.selection-counter');
+            if (!counterSpan) {
+                counterSpan = document.createElement('div');
+                counterSpan.className = 'selection-counter';
+                group.parentNode.appendChild(counterSpan);
+            }
+            counterSpan.innerText = `✓ ${checked} of ${maxSelections} selected`;
+            counterSpan.style.color = checked === maxSelections ? "#2c9c6e" : "#c97e00";
+        };
+        const handleChange = (e) => {
+            const cb = e.target;
+            const currentChecked = Array.from(checkboxes).filter(c => c.checked).length;
+            if (cb.checked && currentChecked > maxSelections) {
+                cb.checked = false;
+                showMessage(`You can only select ${maxSelections} options.`);
+                user[userArrayName] = user[userArrayName].filter(v => v !== cb.value);
+            } else {
+                if (cb.checked) {
+                    if (!user[userArrayName].includes(cb.value)) user[userArrayName].push(cb.value);
+                } else {
+                    user[userArrayName] = user[userArrayName].filter(v => v !== cb.value);
+                }
+            }
+            updateCounter();
+        };
+        checkboxes.forEach(cb => {
+            cb.removeEventListener('change', handleChange);
+            cb.addEventListener('change', handleChange);
+        });
+        updateCounter();
+    }
+
+    function getExplanation(questionId) {
+        const explanations = {
+            14: "Paragraph D: The king of Alashiya rejected Akhenaten’s claims of a connection with the Lukka, denying involvement in piracy.",
+            15: "Paragraph G: Pompey divided Mediterranean into 13 districts, fleets coordinated district by district to eradicate pirates.",
+            16: "Paragraph C: Governments used pirates’ services especially during wartime, employing them in first wave of attack.",
+            17: "Paragraph A: 'When one mentions pirates, an image springs to most people’s minds of a crew of misfits...' → modern view.",
+            18: "Paragraph G: Many pirates were offered land far from the sea, turning them into farmers → encouraged not to return to piracy.",
+            19: "Paragraph B: Before ocean-going caravels, ships were restricted to routes following coastline → needed to stay near land.",
+            "20-21": "Paragraph B: Inhabitants had unsurpassed local knowledge to avoid retaliation (B) and relied heavily on marine resources because of rugged terrain → depended more on sea than farming (D).",
+            "22-23": "Paragraph E: Homer praises pirates (E), and high-ranking officials (Athenian ambassadors) engaged in piracy (C).",
+            24: "Paragraph F: 'Pirate attacks on grain ships' → grain.",
+            25: "Paragraph F: 'demanding punishment of the culprits' → punishment.",
+            26: "Paragraph F: 'asking for a large ransom to be paid' → ransom."
+        };
+        return explanations[questionId] || "Refer to passage for evidence.";
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        const totalPossible = 13;
+
+        for (let i = 14; i <= 19; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = CORRECT[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '—'} | Correct: ${correct}<br><br>📖 ${getExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        const selected20 = user.mc20_21;
+        const correct20 = new Set(CORRECT.mc20_21);
+        let score20 = 0;
+        for (let l of selected20) if (correct20.has(l)) score20++;
+        totalScore += score20;
+        const exp20 = document.getElementById('exp-20-21');
+        if (exp20) {
+            let feedback = `You selected: ${selected20.length ? selected20.join(', ') : 'none'}. Correct: B and D. `;
+            feedback += (score20 === 2) ? "Perfect!" : (score20 === 1 ? "1 correct." : "None correct.");
+            exp20.innerHTML = `<strong>Score: ${score20}/2</strong><br>${feedback}<br><br>📖 ${getExplanation("20-21")}`;
+            exp20.classList.add('show');
+        }
+
+        const selected22 = user.mc22_23;
+        const correct22 = new Set(CORRECT.mc22_23);
+        let score22 = 0;
+        for (let l of selected22) if (correct22.has(l)) score22++;
+        totalScore += score22;
+        const exp22 = document.getElementById('exp-22-23');
+        if (exp22) {
+            let feedback = `You selected: ${selected22.length ? selected22.join(', ') : 'none'}. Correct: C and E. `;
+            feedback += (score22 === 2) ? "Perfect!" : (score22 === 1 ? "1 correct." : "None correct.");
+            exp22.innerHTML = `<strong>Score: ${score22}/2</strong><br>${feedback}<br><br>📖 ${getExplanation("22-23")}`;
+            exp22.classList.add('show');
+        }
+
+        const ans24 = user.summary24.trim().toLowerCase();
+        const ans25 = user.summary25.trim().toLowerCase();
+        const ans26 = user.summary26.trim().toLowerCase();
+        let sumScore = 0;
+        if (ans24 === CORRECT.summary24) sumScore++;
+        if (ans25 === CORRECT.summary25) sumScore++;
+        if (ans26 === CORRECT.summary26) sumScore++;
+        totalScore += sumScore;
+        const expSum = document.getElementById('exp-summary');
+        if (expSum) {
+            expSum.innerHTML = `<strong>Summary score: ${sumScore}/3</strong><br>
+            24. Your: "${ans24 || '—'}" | Correct: grain<br>
+            25. Your: "${ans25 || '—'}" | Correct: punishment<br>
+            26. Your: "${ans26 || '—'}" | Correct: ransom<br><br>
+            📖 ${getExplanation(24)} ${getExplanation(25)} ${getExplanation(26)}`;
+            expSum.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / ${totalPossible}`;
+        document.querySelectorAll('.quiz-section input, .quiz-section button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        user = {
+            q14: "", q15: "", q16: "", q17: "", q18: "", q19: "",
+            mc20_21: [], mc22_23: [],
+            summary24: "", summary25: "", summary26: ""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let html = '';
+
+        const paragraphs = ['A','B','C','D','E','F','G'];
+        const matchItems = [
+            { num: 14, text: "a reference to a denial of involvement in piracy" },
+            { num: 15, text: "details of how a campaign to eradicate piracy was carried out" },
+            { num: 16, text: "a mention of the circumstances in which states in the ancient world would make use of pirates" },
+            { num: 17, text: "a reference to how people today commonly view pirates" },
+            { num: 18, text: "an explanation of how some people were encouraged not to return to piracy" },
+            { num: 19, text: "a mention of the need for many sailing vessels to stay relatively close to land" }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">📌 Questions 14–19</div>
+            <div class="instruction">Reading Passage has seven paragraphs <strong>A-G</strong>. Which paragraph contains the following information? Write the correct letter. <strong>NB</strong> You may use any letter more than once.</div>
+            <table class="matching-table"><thead><tr><th>Question</th>${paragraphs.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+        for (let item of matchItems) {
+            html += `<tr><td class="question-cell"><strong>${item.num}.</strong> ${item.text}</td>`;
+            for (let p of paragraphs) {
+                const checked = (user[`q${item.num}`] === p);
+                html += `<td class="radio-cell"><input type="radio" name="q${item.num}" value="${p}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            html += `</tr>`;
+        }
+        html += `</tbody></table>`;
+        for (let item of matchItems) html += `<div id="exp-${item.num}" class="explanation-box"></div>`;
+        html += `</div>`;
+
+        const inhabitOptions = [
+            { letter: "A", text: "They often used stolen vessels to carry out pirate attacks." },
+            { letter: "B", text: "They managed to escape capture by the authorities because they knew the area so well." },
+            { letter: "C", text: "They paid for information about the routes merchant ships would take." },
+            { letter: "D", text: "They depended more on the sea for their livelihood than on farming." },
+            { letter: "E", text: "They stored many of the goods taken in pirate attacks in coves along the coastline." }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">⚓ Questions 20 & 21</div>
+            <div class="instruction">Choose <strong>TWO</strong> letters, <strong>A-E</strong>. Which TWO statements does the writer make about inhabitants of the Mediterranean region in the ancient world?</div>
+            <div class="multi-group" id="group20">`;
+        for (let opt of inhabitOptions) {
+            const checked = user.mc20_21.includes(opt.letter);
+            html += `<div class="multi-option">
+                <input type="checkbox" id="chk20_${opt.letter}" value="${opt.letter}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}>
+                <label for="chk20_${opt.letter}"><strong>${opt.letter}</strong> — ${opt.text}</label>
+            </div>`;
+        }
+        html += `</div><div id="exp-20-21" class="explanation-box"></div></div>`;
+
+        const greekOptions = [
+            { letter: "A", text: "The state estimated that very few people were involved in piracy." },
+            { letter: "B", text: "Attitudes towards piracy changed shortly after the Iliad and the Odyssey were written." },
+            { letter: "C", text: "Important officials were known to occasionally take part in piracy." },
+            { letter: "D", text: "Every citizen regarded pirate attacks on cities as unacceptable." },
+            { letter: "E", text: "A favourable view of piracy is evident in certain ancient Greek texts." }
+        ];
+        html += `<div class="quiz-card">
+            <div class="section-title">🏛️ Questions 22 & 23</div>
+            <div class="instruction">Choose <strong>TWO</strong> letters, <strong>A-E</strong>. Which TWO statements does the writer make about piracy and ancient Greece?</div>
+            <div class="multi-group" id="group22">`;
+        for (let opt of greekOptions) {
+            const checked = user.mc22_23.includes(opt.letter);
+            html += `<div class="multi-option">
+                <input type="checkbox" id="chk22_${opt.letter}" value="${opt.letter}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}>
+                <label for="chk22_${opt.letter}"><strong>${opt.letter}</strong> — ${opt.text}</label>
+            </div>`;
+        }
+        html += `</div><div id="exp-22-23" class="explanation-box"></div></div>`;
+
+        html += `<div class="quiz-card">
+            <div class="section-title">📝 Questions 24–26</div>
+            <div class="instruction">Complete the summary. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Type directly into the blanks.</div>
+            <div class="summary-text">
+                <div class="summary-heading"><strong>Ancient Rome and piracy</strong></div>
+                Piracy was an issue ancient Rome had to deal with, but it also brought some benefits for Rome. For example, pirates supplied slaves that were important for Rome’s industries. However, attacks on vessels transporting 
+                <input type="text" id="summary24" class="summary-blank" placeholder="24" value="${user.summary24}" ${submitted ? 'disabled' : ''}>
+                to Rome resulted in calls for 
+                <input type="text" id="summary25" class="summary-blank" placeholder="25" value="${user.summary25}" ${submitted ? 'disabled' : ''}>
+                for the pirates responsible. Nevertheless, piracy continued, with some pirates demanding a 
+                <input type="text" id="summary26" class="summary-blank" placeholder="26" value="${user.summary26}" ${submitted ? 'disabled' : ''}>
+                for the return of the Roman officials they captured.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+
+        html += `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = html;
+
+        if (!submitted) {
+            for (let i = 14; i <= 19; i++) {
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        if (e.target.checked) user[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            setupCheckboxLimit('group20', 2, 'mc20_21');
+            setupCheckboxLimit('group22', 2, 'mc22_23');
+            
+            const syncGroups = () => {
+                const g20 = document.getElementById('group20');
+                if (g20) {
+                    let arr = [];
+                    g20.querySelectorAll('input:checked').forEach(cb => arr.push(cb.value));
+                    user.mc20_21 = arr;
+                }
+                const g22 = document.getElementById('group22');
+                if (g22) {
+                    let arr = [];
+                    g22.querySelectorAll('input:checked').forEach(cb => arr.push(cb.value));
+                    user.mc22_23 = arr;
+                }
+            };
+            syncGroups();
+
+            const inp24 = document.getElementById('summary24');
+            const inp25 = document.getElementById('summary25');
+            const inp26 = document.getElementById('summary26');
+            if (inp24) inp24.addEventListener('input', (e) => { user.summary24 = e.target.value.trim().toLowerCase(); });
+            if (inp25) inp25.addEventListener('input', (e) => { user.summary25 = e.target.value.trim().toLowerCase(); });
+            if (inp26) inp26.addEventListener('input', (e) => { user.summary26 = e.target.value.trim().toLowerCase(); });
+
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        }
+    }
+
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetQuiz);
+    renderQuiz();
+</script>
+</body>
+</html>
